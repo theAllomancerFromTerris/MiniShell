@@ -1,0 +1,18 @@
+# Build directories
+build/
+cmake-build-*/
+
+# CMake / IDE artifacts
+CMakeUserPresets.json
+compile_commands.json
+.cache/
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.exe
+*.out
