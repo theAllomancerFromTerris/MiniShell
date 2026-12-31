@@ -15,6 +15,7 @@ endif()
 
 add_executable(minishell
     src/main.c
+    src/pipeline.c
 )
 
 target_include_directories(minishell
