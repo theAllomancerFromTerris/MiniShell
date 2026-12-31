@@ -1,14 +1,12 @@
-#include <stdio.h>
+// #include <stdio.h>
 
-#include "minishell.h"
+// #include "minishell.h"
 #include "pipeline.h"
+#include "parser.h"
 
-int main(int argc,char* argv[]) {
-
-    if(argc < 1){
-        printf("Usage msh marg sarg\n");
-    }
+int main() {
     // printf("MiniShell v%s\n", MINISHELL_VERSION);
-    pipeline(argv);
+    char **args = parser();
+    pipeline(args);
     return 0;
 }

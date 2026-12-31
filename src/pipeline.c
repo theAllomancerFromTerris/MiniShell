@@ -7,7 +7,7 @@
 #include <stdlib.h>
 
 
-void pipeline(char* argv[]){
+void pipeline(char** argv){
     
     pid_t pid = fork();
     if( pid < 0 ){
@@ -16,7 +16,7 @@ void pipeline(char* argv[]){
         exit(1);
     }
     else if( pid == 0 ){
-        execvp(argv[1], &argv[1]);
+        execvp(argv[0], argv);
         fprintf(stderr, "exec failed\nerror no : %d\nerror msg : %s\n", errno, strerror(errno));
         exit(1);
     }

@@ -16,6 +16,8 @@ endif()
 add_executable(minishell
     src/main.c
     src/pipeline.c
+    src/inputLoop.c
+    src/parser.c
 )
 
 target_include_directories(minishell
