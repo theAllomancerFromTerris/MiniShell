@@ -3,6 +3,7 @@
 #include "signalHandler.h"
 #include "unistd.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 
 void input_loop(){
@@ -26,7 +27,10 @@ void input_loop(){
         }
 
         args_set = parser(arguments);
-        pipeline(args_set);
+        if(args_set && args_set[0] != NULL) {
+            pipeline(args_set);
+        }
+        free_args(args_set);
 
     }
 

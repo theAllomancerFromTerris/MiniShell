@@ -1,6 +1,16 @@
 #include <string.h>
 #include <stdlib.h>
 
+void free_args(char **args){
+    if(!args) return;
+    for (size_t i = 0; args[i] != NULL; i++)
+    {
+        free(args[i]);
+    }
+    free(args);
+    
+}
+
 char** parser(char *arguments){
 
     arguments[strcspn(arguments, "\n")] = '\0';

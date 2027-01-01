@@ -29,5 +29,10 @@ target_include_directories(minishell
 target_compile_options(minishell
     PRIVATE
         $<$<C_COMPILER_ID:MSVC>:/W4>
-        $<$<NOT:$<C_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
+        $<$<NOT:$<C_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer>
+)
+
+target_link_options(minishell
+    PRIVATE
+        $<$<NOT:$<C_COMPILER_ID:MSVC>>:-fsanitize=address,undefined>
 )
