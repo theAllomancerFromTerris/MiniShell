@@ -1,6 +1,6 @@
 #ifndef INPUTLOOP_H
 #define INPUTLOOP_H
 
-int input_loop();
+void input_loop();
 
 #endif

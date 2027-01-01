@@ -23,22 +23,35 @@ char** parser(char *arguments){
     int j = 0;
 
     while (arguments[i] != '\0') {
-        while (arguments[i] == ' ' || arguments[i] == '\n') {
+        while (arguments[i] == ' ') {
             ++i;
         }
         if (arguments[i] == '\0') break;
 
         int k = 0;
-        char temp[64]; 
+        char temp[1024];
+        int in_quotes = 0;
 
-        while (arguments[i] != ' ' && arguments[i] != '\n' && arguments[i] != '\0') {
-            temp[k] = arguments[i];
-            ++k;
+        while (arguments[i] != '\0' && (in_quotes || arguments[i] != ' ')) {
+            if (arguments[i] == '"') {
+                in_quotes = !in_quotes;
+                ++i;
+                continue;
+            }
+            if (k < (int)sizeof(temp) - 1) {
+                temp[k++] = arguments[i];
+            }
             ++i;
         }
 
+        if (in_quotes) {
+            arg_cleaned[j] = NULL;
+            free_args(arg_cleaned);
+            return NULL;
+        }
+
         temp[k] = '\0';
-        arg_cleaned[j] = malloc(k + 1); 
+        arg_cleaned[j] = malloc(k + 1);
         strcpy(arg_cleaned[j], temp);
         ++j;
     }

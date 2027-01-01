@@ -7,7 +7,7 @@
 
 
 void input_loop(){
-    char arguments[50];
+    char arguments[4096];
     char **args_set;
     init_sig_handler();
 
