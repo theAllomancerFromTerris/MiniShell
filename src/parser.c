@@ -1,13 +1,9 @@
 #include <string.h>
 #include <stdlib.h>
-#include <stdio.h>
 
-char** parser(){
+char** parser(char *arguments){
 
-    char arguments[50];
-    if(fgets(arguments, sizeof(arguments), stdin) != NULL){
-        arguments[strcspn(arguments, "\n")] = '\0';
-    }
+    arguments[strcspn(arguments, "\n")] = '\0';
 
     char** arg_cleaned;
 

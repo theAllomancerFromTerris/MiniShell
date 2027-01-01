@@ -18,6 +18,7 @@ add_executable(minishell
     src/pipeline.c
     src/inputLoop.c
     src/parser.c
+    src/signalHandler.c
 )
 
 target_include_directories(minishell
